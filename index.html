@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ABC Anggoy Business Center — GCash Portal</title>
+  <style>
+    /* =========================================================
+       CSS Variables & Brand Theme
+       Royal Blue (#0057B8), Emerald Green (#007A33), Gold (#E5A800)
+       ========================================================= */
+    :root {
+      --blue: #0057B8;
+      --blue-dark: #003A80;
+      --green: #007A33;
+      --green-dark: #005A25;
+      --gold: #E5A800;
+      --gold-dark: #C48F00;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 8px 24px rgba(0, 40, 104, 0.12);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Constrain all SVG icons and logos so they never blow up */
+    svg {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       LOGIN SCREEN (Dual PIN-Protected)
+       ========================================================= */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(145deg, #002868 0%, #0057B8 55%, #007A33 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      border: 3px solid var(--gold);
+    }
+
+    .login-header {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue), var(--green));
+      color: #FFFFFF;
+      text-align: center;
+      padding: 22px 18px 18px;
+    }
+
+    .logo-circle {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-circle svg {
+      width: 82px;
+      height: 82px;
+    }
+
+    .login-header h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .login-header p {
+      font-size: 0.78rem;
+      color: #FDE68A;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .btn-logo-upload {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-logo-upload:active {
+      transform: scale(0.97);
+    }
+
+    .login-body {
+      padding: 20px 18px 22px;
+    }
+
+    .role-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .role-btn.active-staff {
+      background: var(--green);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-btn.active-owner {
+      background: var(--gold);
+      color: #002868;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .login-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+
+    .pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--blue);
+      border-color: var(--blue);
+      transform: scale(1.1);
+    }
+
+    .pin-error {
+      min-height: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 280px;
+      margin: 0 auto 16px;
+    }
+
+    .key-btn {
+      height: 50px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--blue-dark);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s, transform 0.08s;
+    }
+
+    .key-btn:active {
+      transform: translateY(1px) scale(0.97);
+      background: #E0ECFF;
+    }
+
+    .key-btn.key-action {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: #F1F5F9;
+    }
+
+    .key-btn.key-del {
+      color: var(--danger);
+      background: #FEF2F2;
+      border-color: #FECACA;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 87, 184, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .default-pins-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #94A3B8;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    /* =========================================================
+       MAIN PORTAL LAYOUT
+       ========================================================= */
+    .topbar {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue) 58%, var(--green));
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-logo svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .role-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .role-badge.owner {
+      background: var(--gold);
+      color: #002868;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #FDE68A;
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      border: none;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      transition: background 0.15s;
+    }
+
+    .btn-nav:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-nav.btn-csv {
+      background: var(--gold);
+      color: #002868;
+    }
+
+    .btn-nav.btn-lock {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================
+       SUMMARY CARDS
+       ========================================================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+    }
+
+    .stat-card.green {
+      border-left-color: var(--green);
+    }
+
+    .stat-card.gold {
+      border-left-color: var(--gold);
+    }
+
+    .stat-card.purple {
+      border-left-color: #4F46E5;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .stat-value {
+        font-size: 1.4rem;
+      }
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       MAIN TWO-COLUMN GRID (Form + Log)
+       ========================================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #FAFCFF;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    /* Transaction Type Toggle */
+    .tx-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tx-type-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tx-type-btn.active-in {
+      background: #EFF6FF;
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .tx-type-btn.active-out {
+      background: #ECFDF5;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #FFFFFF;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.14);
+    }
+
+    .total-preview {
+      background: #F1F5F9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .total-preview span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .total-preview strong {
+      font-size: 1.05rem;
+      color: var(--blue-dark);
+    }
+
+    /* =========================================================
+       TRANSACTION LOG & FILTERS
+       ========================================================= */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .btn-export-secondary {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: none;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-export-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tx-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .tx-badge.in {
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+
+    .tx-badge.out {
+      background: #D1FAE5;
+      color: #047857;
+    }
+
+    .tx-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tx-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-amount {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .tx-amount strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--blue-dark);
+    }
+
+    .tx-amount span {
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .tx-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .tx-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-sm.danger {
+      background: var(--danger-bg);
+      border-color: #FECACA;
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* =========================================================
+       MODALS
+       ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--gold);
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--blue-dark), var(--green));
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Receipt Styling */
+    .receipt-paper {
+      border: 2px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: #FFFFFF;
+    }
+
+    .receipt-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .receipt-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .receipt-rows {
+      margin-top: 12px;
+      text-align: left;
+      font-size: 0.82rem;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .receipt-row span:first-child {
+      color: var(--muted);
+    }
+
+    .receipt-row strong {
+      text-align: right;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.success { background: var(--green); }
+    .toast.error { background: var(--danger); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptModal, #receiptModal * { visibility: visible; }
+      #receiptModal {
+        position: static;
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .no-print { display: none !important; }
+      .modal-card { border: none; box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden global file input for custom logo upload -->
+  <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+
+  <!-- ==================== 1. DUAL PIN LOGIN SCREEN ==================== -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-circle">
+          <img id="loginCustomLogo" alt="ABC Anggoy Logo" class="hidden" />
+          <svg id="loginDefaultLogo" viewBox="0 0 100 100" aria-label="ABC Anggoy Emblem">
+            <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#E5A800" stroke-width="5" />
+            <path d="M24,36 Q50,14 76,36" fill="none" stroke="#E5A800" stroke-width="3.5" stroke-linecap="round" />
+            <text x="50" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="29">
+              <tspan fill="#0057B8">A</tspan><tspan fill="#007A33">B</tspan><tspan fill="#E5A800">C</tspan>
+            </text>
+            <rect x="14" y="61" width="72" height="16" rx="8" fill="#007A33" />
+            <text x="50" y="72.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="10.5" fill="#FFFFFF">ANGGOY</text>
+            <text x="50" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6.4" fill="#003A80">BUSINESS CENTER</text>
+          </svg>
+        </div>
+        <h1>ABC Anggoy Business Center</h1>
+        <p>Your One-Stop Digital Payment Center</p>
+        <button type="button" class="btn-logo-upload" onclick="triggerLogoUpload()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Update Logo
+        </button>
+      </div>
+
+      <div class="login-body">
+        <div class="role-toggle">
+          <button type="button" id="roleTabStaff" class="role-btn active-staff" onclick="selectLoginRole('STAFF')">
+            Front Liner
+          </button>
+          <button type="button" id="roleTabOwner" class="role-btn" onclick="selectLoginRole('OWNER')">
+            Owner
+          </button>
+        </div>
+
+        <p id="loginRoleHint" class="login-hint">
+          Enter 4-digit <strong style="color:#007A33;">Front Liner</strong> PIN to continue
+        </p>
+
+        <div id="pinDotsContainer" class="pin-dots">
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+
+        <div id="pinErrorMsg" class="pin-error"></div>
+
+        <div class="keypad">
+          <button type="button" class="key-btn" onclick="pressPinKey('1')">1</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('2')">2</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('3')">3</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('4')">4</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('5')">5</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('6')">6</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('7')">7</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('8')">8</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('9')">9</button>
+          <button type="button" class="key-btn key-action" onclick="clearPin()">CLEAR</button>
+          <button type="button" class="key-btn" onclick="pressPinKey('0')">0</button>
+          <button type="button" class="key-btn key-del" onclick="backspacePin()">&#9003;</button>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="submitPinLogin()">
+          Unlock Portal
+        </button>
+
+        <p class="default-pins-note">
+          Default PINs &mdash; Front Liner: <strong>1111</strong> &bull; Owner: <strong>1234</strong><br />
+          (Changeable anytime inside Owner Settings)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN PORTAL ==================== -->
+  <div id="portalApp" class="hidden">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo">
+            <img id="headerCustomLogo" alt="Logo" class="hidden" />
+            <svg id="headerDefaultLogo" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#E5A800" stroke-width="5" />
+              <text x="50" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="29">
+                <tspan fill="#0057B8">A</tspan><tspan fill="#007A33">B</tspan><tspan fill="#E5A800">C</tspan>
+              </text>
+              <rect x="14" y="61" width="72" height="16" rx="8" fill="#007A33" />
+              <text x="50" y="72.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="10.5" fill="#FFFFFF">ANGGOY</text>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              <span>ABC Anggoy</span>
+              <span id="activeRoleBadge" class="role-badge">Front Liner</span>
+            </div>
+            <div class="brand-sub">GCash Cash-In &amp; Cash-Out Portal</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn-nav btn-csv" onclick="exportToCSV()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button type="button" class="btn-nav owner-only" onclick="openOwnerSettings()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </button>
+          <button type="button" class="btn-nav btn-lock" onclick="lockPortal()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Lock / Switch
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 3. Balance Summary Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Cash on Hand</div>
+          <div id="statCashOnHand" class="stat-value">₱0.00</div>
+          <div class="stat-sub">Drawer balance</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">GCash Wallet</div>
+          <div id="statGcashWallet" class="stat-value">₱0.00</div>
+          <div class="stat-sub">Digital load balance</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-label">Total Fees Earned</div>
+          <div id="statTotalFees" class="stat-value">₱0.00</div>
+          <div class="stat-sub">Service charges</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-label">Today's Transactions</div>
+          <div id="statTodayCount" class="stat-value">0</div>
+          <div class="stat-sub">Recorded today</div>
+        </div>
+      </section>
+
+      <!-- 4 & 6. New Transaction Form + Searchable Transaction Log -->
+      <section class="workspace-grid">
+        <!-- New Transaction Form -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">New Transaction</h2>
+          </div>
+          <div class="card-body">
+            <form id="txForm" onsubmit="handleSaveTransaction(event)">
+              <div class="tx-toggle">
+                <button type="button" id="btnTypeIn" class="tx-type-btn active-in" onclick="setTxType('CASH_IN')">
+                  Cash-In
+                </button>
+                <button type="button" id="btnTypeOut" class="tx-type-btn" onclick="setTxType('CASH_OUT')">
+                  Cash-Out
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="txCustomer">Customer Name</label>
+                <input type="text" id="txCustomer" placeholder="e.g., Juan Dela Cruz" required />
+              </div>
+
+              <div class="form-group">
+                <label for="txMobile">Mobile Number</label>
+                <input type="tel" id="txMobile" placeholder="09XX XXX XXXX" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="txAmount">Amount (₱)</label>
+                  <input type="number" id="txAmount" min="1" step="0.01" placeholder="0.00" required oninput="autoCalculateFee()" />
+                </div>
+                <div class="form-group">
+                  <label for="txFee">Fee (₱) <small style="font-weight:400;">(editable)</small></label>
+                  <input type="number" id="txFee" min="0" step="0.01" placeholder="0.00" required oninput="updateTotalPreview()" />
+                </div>
+              </div>
+
+              <div class="total-preview">
+                <span id="totalPreviewLabel">Customer Pays Total</span>
+                <strong id="totalPreviewValue">₱0.00</strong>
+              </div>
+
+              <div class="form-group">
+                <label for="txRef">GCash Reference No.</label>
+                <input type="text" id="txRef" placeholder="Optional reference number" />
+              </div>
+
+              <div class="form-group">
+                <label for="txNotes">Notes</label>
+                <textarea id="txNotes" rows="2" placeholder="Optional notes..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                Record Transaction
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Transaction Log -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Transaction Log</h2>
+            <button type="button" class="btn-export-secondary" onclick="exportToCSV()">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="filters-bar">
+              <input type="text" id="searchInput" class="search-input" placeholder="Search name, mobile, or ref..." oninput="renderTransactions()" />
+              <div class="filter-pills">
+                <button type="button" id="filterAll" class="pill-btn active" onclick="setFilter('ALL')">All</button>
+                <button type="button" id="filterIn" class="pill-btn" onclick="setFilter('CASH_IN')">Cash-In</button>
+                <button type="button" id="filterOut" class="pill-btn" onclick="setFilter('CASH_OUT')">Cash-Out</button>
+              </div>
+            </div>
+
+            <div id="txList" class="tx-list">
+              <!-- Transactions rendered here -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== RECEIPT MODAL ==================== -->
+  <div id="receiptModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header no-print">
+        <h3>Transaction Receipt</h3>
+        <button type="button" class="modal-close" onclick="closeModal('receiptModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="receipt-paper">
+          <div class="receipt-logo">
+            <img id="receiptCustomLogo" alt="Logo" class="hidden" />
+            <svg id="receiptDefaultLogo" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#E5A800" stroke-width="5" />
+              <text x="50" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="29">
+                <tspan fill="#0057B8">A</tspan><tspan fill="#007A33">B</tspan><tspan fill="#E5A800">C</tspan>
+              </text>
+              <rect x="14" y="61" width="72" height="16" rx="8" fill="#007A33" />
+              <text x="50" y="72.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="10.5" fill="#FFFFFF">ANGGOY</text>
+            </svg>
+          </div>
+          <h4 style="color:#003A80;font-size:1rem;">ABC Anggoy Business Center</h4>
+          <p style="font-size:0.72rem;color:#64748B;">Official GCash Transaction Slip</p>
+          <div id="receiptContent" class="receipt-rows"></div>
+          <p style="margin-top:12px;font-size:0.7rem;color:#94A3B8;">Thank you for transacting with us!</p>
+        </div>
+      </div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn-outline" onclick="closeModal('receiptModal')">Close</button>
+        <button type="button" class="btn-primary" style="width:auto;padding:9px 16px;" onclick="window.print()">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CSV FALLBACK MODAL ==================== -->
+  <div id="csvModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Export CSV (Copy Fallback)</h3>
+        <button type="button" class="modal-close" onclick="closeModal('csvModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.8rem;color:#475569;margin-bottom:8px;">
+          If your mobile browser restricted automatic downloads, tap <strong>Copy CSV</strong> below and paste it into Excel, Google Sheets, or Notes.
+        </p>
+        <textarea id="csvPreviewText" rows="8" readonly style="font-family:monospace;font-size:0.72rem;"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('csvModal')">Close</button>
+        <button type="button" class="btn-primary" style="width:auto;padding:9px 16px;" onclick="copyCsvText()">Copy CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. OWNER SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Owner Settings &amp; Security</h3>
+        <button type="button" class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="setStaffPin">Front Liner PIN (4 digits)</label>
+            <input type="password" id="setStaffPin" maxlength="4" inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="setOwnerPin">Owner PIN (4 digits)</label>
+            <input type="password" id="setOwnerPin" maxlength="4" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="setStartCash">Starting Cash on Hand (₱)</label>
+            <input type="number" id="setStartCash" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="setStartGcash">Starting GCash Wallet (₱)</label>
+            <input type="number" id="setStartGcash" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="switch-row" for="setStaffBalances">
+            <span>Show full wallet balances to Front Liner</span>
+            <input type="checkbox" id="setStaffBalances" />
+          </label>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn-outline" style="flex:1;" onclick="triggerLogoUpload()">Upload Business Logo</button>
+          <button type="button" class="btn-outline" style="flex:1;color:#DC2626;" onclick="resetLogo()">Reset Logo</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('settingsModal')">Cancel</button>
+        <button type="button" class="btn-primary" style="width:auto;padding:9px 16px;" onclick="saveOwnerSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // =========================================================
+    // Storage Keys & State
+    // =========================================================
+    const KEY_TX = 'abc_anggoy_tx_v2';
+    const KEY_BAL = 'abc_anggoy_bal_v2';
+    const KEY_AUTH = 'abc_anggoy_auth_v2';
+    const KEY_LOGO = 'abc_anggoy_logo_v2';
+
+    let transactions = [];
+    let balances = { startCash: 10000, startGcash: 10000 };
+    let auth = { staffPin: '1111', ownerPin: '1234', staffCanSeeBalances: true };
+
+    let selectedLoginRole = 'STAFF';
+    let currentRole = null; // 'STAFF' or 'OWNER'
+    let enteredPin = '';
+    let currentTxType = 'CASH_IN';
+    let currentFilter = 'ALL';
+    let toastTimer = null;
+
+    // =========================================================
+    // Initialization
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      loadLogo();
+      selectLoginRole('STAFF');
+      updateSummaryCards();
+      renderTransactions();
+    });
+
+    function loadStorage() {
+      try {
+        const tx = localStorage.getItem(KEY_TX);
+        if (tx) transactions = JSON.parse(tx);
+      } catch (e) { transactions = []; }
+
+      try {
+        const bal = localStorage.getItem(KEY_BAL);
+        if (bal) balances = { ...balances, ...JSON.parse(bal) };
+      } catch (e) {}
+
+      try {
+        const a = localStorage.getItem(KEY_AUTH);
+        if (a) auth = { ...auth, ...JSON.parse(a) };
+      } catch (e) {}
+    }
+
+    function saveTransactions() {
+      localStorage.setItem(KEY_TX, JSON.stringify(transactions));
+    }
+
+    // =========================================================
+    // Utility Helpers
+    // =========================================================
+    function formatPeso(num) {
+      const val = Number(num) || 0;
+      return '₱' + val.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg, type = '') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast ' + type;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // =========================================================
+    // Logo Upload / Persistence
+    // =========================================================
+    function triggerLogoUpload() {
+      document.getElementById('logoFileInput').click();
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        try {
+          localStorage.setItem(KEY_LOGO, dataUrl);
+          applyLogo(dataUrl);
+          showToast('Business logo updated!', 'success');
+        } catch (err) {
+          showToast('Image too large to save. Try a smaller file.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function loadLogo() {
+      try {
+        const saved = localStorage.getItem(KEY_LOGO);
+        if (saved) applyLogo(saved);
+      } catch (e) {}
+    }
+
+    function applyLogo(dataUrl) {
+      [
+        ['loginCustomLogo', 'loginDefaultLogo'],
+        ['headerCustomLogo', 'headerDefaultLogo'],
+        ['receiptCustomLogo', 'receiptDefaultLogo']
+      ].forEach(([imgId, svgId]) => {
+        const img = document.getElementById(imgId);
+        const svg = document.getElementById(svgId);
+        if (img && svg) {
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+          svg.classList.add('hidden');
+        }
+      });
+    }
+
+    function resetLogo() {
+      localStorage.removeItem(KEY_LOGO);
+      [
+        ['loginCustomLogo', 'loginDefaultLogo'],
+        ['headerCustomLogo', 'headerDefaultLogo'],
+        ['receiptCustomLogo', 'receiptDefaultLogo']
+      ].forEach(([imgId, svgId]) => {
+        const img = document.getElementById(imgId);
+        const svg = document.getElementById(svgId);
+        if (img && svg) {
+          img.src = '';
+          img.classList.add('hidden');
+          svg.classList.remove('hidden');
+        }
+      });
+      showToast('Logo reset to default emblem.', 'success');
+    }
+
+    // =========================================================
+    // Dual PIN Authentication
+    // =========================================================
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      clearPin();
+      const staffBtn = document.getElementById('roleTabStaff');
+      const ownerBtn = document.getElementById('roleTabOwner');
+      const hint = document.getElementById('loginRoleHint');
+
+      if (role === 'STAFF') {
+        staffBtn.className = 'role-btn active-staff';
+        ownerBtn.className = 'role-btn';
+        hint.innerHTML = 'Enter 4-digit <strong style="color:#007A33;">Front Liner</strong> PIN to continue';
+      } else {
+        ownerBtn.className = 'role-btn active-owner';
+        staffBtn.className = 'role-btn';
+        hint.innerHTML = 'Enter 4-digit <strong style="color:#B45309;">Owner</strong> PIN to continue';
+      }
+    }
+
+    function pressPinKey(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      document.getElementById('pinErrorMsg').textContent = '';
+      updatePinDots();
+      if (enteredPin.length === 4) {
+        setTimeout(submitPinLogin, 120);
+      }
+    }
+
+    function backspacePin() {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function clearPin() {
+      enteredPin = '';
+      const err = document.getElementById('pinErrorMsg');
+      if (err) err.textContent = '';
+      updatePinDots();
+    }
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pinDotsContainer .pin-dot');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('filled', i < enteredPin.length);
+      });
+    }
+
+    function submitPinLogin() {
+      const expected = selectedLoginRole === 'OWNER' ? auth.ownerPin : auth.staffPin;
+      if (enteredPin === expected) {
+        currentRole = selectedLoginRole;
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('portalApp').classList.remove('hidden');
+        applyRolePermissions();
+        updateSummaryCards();
+        renderTransactions();
+        showToast(`Signed in as ${currentRole === 'OWNER' ? 'Owner' : 'Front Liner'}`, 'success');
+      } else {
+        document.getElementById('pinErrorMsg').textContent = 'Incorrect PIN. Please try again.';
+        enteredPin = '';
+        updatePinDots();
+      }
+    }
+
+    function lockPortal() {
+      currentRole = null;
+      clearPin();
+      document.getElementById('portalApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    function applyRolePermissions() {
+      const isOwner = currentRole === 'OWNER';
+      const badge = document.getElementById('activeRoleBadge');
+      badge.textContent = isOwner ? 'Owner' : 'Front Liner';
+      badge.className = isOwner ? 'role-badge owner' : 'role-badge';
+
+      document.querySelectorAll('.owner-only').forEach((el) => {
+        el.classList.toggle('hidden', !isOwner);
+      });
+    }
+
+    // =========================================================
+    // Transaction Form & Fee Tier Calculator
+    // =========================================================
+    function setTxType(type) {
+      currentTxType = type;
+      document.getElementById('btnTypeIn').className = 'tx-type-btn' + (type === 'CASH_IN' ? ' active-in' : '');
+      document.getElementById('btnTypeOut').className = 'tx-type-btn' + (type === 'CASH_OUT' ? ' active-out' : '');
+      document.getElementById('totalPreviewLabel').textContent =
+        type === 'CASH_IN' ? 'Customer Pays Total' : 'Cash Released to Customer';
+      updateTotalPreview();
+    }
+
+    function calculateTierFee(amount) {
+      if (!amount || amount <= 0) return 0;
+      if (amount <= 500) return 10;
+      if (amount <= 1000) return 15;
+      if (amount <= 2000) return 25;
+      if (amount <= 5000) return 50;
+      return Math.ceil(amount / 1000) * 15;
+    }
+
+    function autoCalculateFee() {
+      const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+      const fee = calculateTierFee(amount);
+      document.getElementById('txFee').value = fee > 0 ? fee.toFixed(2) : '';
+      updateTotalPreview();
+    }
+
+    function updateTotalPreview() {
+      const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+      const fee = parseFloat(document.getElementById('txFee').value) || 0;
+      const total = currentTxType === 'CASH_IN' ? amount + fee : Math.max(0, amount - fee);
+      document.getElementById('totalPreviewValue').textContent = formatPeso(total);
+    }
+
+    function handleSaveTransaction(e) {
+      e.preventDefault();
+      const customer = document.getElementById('txCustomer').value.trim();
+      const mobile = document.getElementById('txMobile').value.trim();
+      const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+      const fee = parseFloat(document.getElementById('txFee').value) || 0;
+      const ref = document.getElementById('txRef').value.trim();
+      const notes = document.getElementById('txNotes').value.trim();
+
+      if (amount <= 0) {
+        showToast('Enter a valid amount.', 'error');
+        return;
+      }
+
+      const now = new Date();
+      const tx = {
+        id: 'TX' + Date.now(),
+        date: now.toISOString().slice(0, 10),
+        time: now.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit' }),
+        type: currentTxType,
+        customer,
+        mobile,
+        amount,
+        fee,
+        total: currentTxType === 'CASH_IN' ? amount + fee : amount,
+        ref,
+        notes,
+        recordedBy: currentRole === 'OWNER' ? 'Owner' : 'Front Liner'
+      };
+
+      transactions.unshift(tx);
+      saveTransactions();
+      document.getElementById('txForm').reset();
+      updateTotalPreview();
+      updateSummaryCards();
+      renderTransactions();
+      showToast('Transaction recorded!', 'success');
+    }
+
+    // =========================================================
+    // Summary & Balances
+    // =========================================================
+    function updateSummaryCards() {
+      let cash = Number(balances.startCash) || 0;
+      let gcash = Number(balances.startGcash) || 0;
+      let totalFees = 0;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let todayCount = 0;
+
+      transactions.forEach((tx) => {
+        if (tx.type === 'CASH_IN') {
+          cash += Number(tx.amount) + Number(tx.fee);
+          gcash -= Number(tx.amount);
+        } else {
+          cash -= Number(tx.amount) - Number(tx.fee);
+          gcash += Number(tx.amount);
+        }
+        totalFees += Number(tx.fee);
+        if (tx.date === todayStr) todayCount++;
+      });
+
+      const showBalances = currentRole === 'OWNER' || auth.staffCanSeeBalances;
+      document.getElementById('statCashOnHand').textContent = showBalances ? formatPeso(cash) : '••••••';
+      document.getElementById('statGcashWallet').textContent = showBalances ? formatPeso(gcash) : '••••••';
+      document.getElementById('statTotalFees').textContent = formatPeso(totalFees);
+      document.getElementById('statTodayCount').textContent = todayCount;
+    }
+
+    // =========================================================
+    // Transaction Log, Filter, Receipt & Delete
+    // =========================================================
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.getElementById('filterAll').classList.toggle('active', filter === 'ALL');
+      document.getElementById('filterIn').classList.toggle('active', filter === 'CASH_IN');
+      document.getElementById('filterOut').classList.toggle('active', filter === 'CASH_OUT');
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      const container = document.getElementById('txList');
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+
+      const filtered = transactions.filter((tx) => {
+        if (currentFilter !== 'ALL' && tx.type !== currentFilter) return false;
+        if (!query) return true;
+        return (
+          (tx.customer || '').toLowerCase().includes(query) ||
+          (tx.mobile || '').toLowerCase().includes(query) ||
+          (tx.ref || '').toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">No transactions found. Record a Cash-In or Cash-Out to get started.</div>';
+        return;
+      }
+
+      const isOwner = currentRole === 'OWNER';
+      container.innerHTML = filtered.map((tx) => {
+        const isIn = tx.type === 'CASH_IN';
+        return `
+          <div class="tx-item">
+            <div class="tx-top">
+              <div>
+                <div class="tx-name">
+                  <span class="tx-badge ${isIn ? 'in' : 'out'}">${isIn ? 'Cash-In' : 'Cash-Out'}</span>
+                  ${escapeHtml(tx.customer)}
+                </div>
+                <div class="tx-meta">${escapeHtml(tx.mobile)} ${tx.ref ? '&bull; Ref: ' + escapeHtml(tx.ref) : ''}</div>
+              </div>
+              <div class="tx-amount">
+                <strong>${formatPeso(tx.amount)}</strong>
+                <span>Fee: ${formatPeso(tx.fee)}</span>
+              </div>
+            </div>
+            <div class="tx-bottom">
+              <span>${tx.date} ${tx.time} &bull; ${escapeHtml(tx.recordedBy || 'Staff')}</span>
+              <div class="tx-actions">
+                <button type="button" class="btn-sm" onclick="viewReceipt('${tx.id}')">Receipt</button>
+                ${isOwner ? `<button type="button" class="btn-sm danger" onclick="deleteTransaction('${tx.id}')">Delete</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function viewReceipt(id) {
+      const tx = transactions.find((t) => t.id === id);
+      if (!tx) return;
+      const html = `
+        <div class="receipt-row"><span>Date &amp; Time</span><strong>${tx.date} ${tx.time}</strong></div>
+        <div class="receipt-row"><span>Type</span><strong>${tx.type === 'CASH_IN' ? 'GCash Cash-In' : 'GCash Cash-Out'}</strong></div>
+        <div class="receipt-row"><span>Customer</span><strong>${escapeHtml(tx.customer)}</strong></div>
+        <div class="receipt-row"><span>Mobile No.</span><strong>${escapeHtml(tx.mobile)}</strong></div>
+        <div class="receipt-row"><span>Amount</span><strong>${formatPeso(tx.amount)}</strong></div>
+        <div class="receipt-row"><span>Service Fee</span><strong>${formatPeso(tx.fee)}</strong></div>
+        <div class="receipt-row" style="border-top:1px solid #E2E8F0;padding-top:6px;"><span>Total</span><strong>${formatPeso(tx.amount + (tx.type === 'CASH_IN' ? tx.fee : 0))}</strong></div>
+        ${tx.ref ? `<div class="receipt-row"><span>Reference No.</span><strong>${escapeHtml(tx.ref)}</strong></div>` : ''}
+        ${tx.notes ? `<div class="receipt-row"><span>Notes</span><strong>${escapeHtml(tx.notes)}</strong></div>` : ''}
+        <div class="receipt-row"><span>Processed By</span><strong>${escapeHtml(tx.recordedBy || 'Staff')}</strong></div>
+      `;
+      document.getElementById('receiptContent').innerHTML = html;
+      openModal('receiptModal');
+    }
+
+    function deleteTransaction(id) {
+      if (currentRole !== 'OWNER') return;
+      transactions = transactions.filter((t) => t.id !== id);
+      saveTransactions();
+      updateSummaryCards();
+      renderTransactions();
+      showToast('Transaction deleted.', 'success');
+    }
+
+    // =========================================================
+    // CSV Export + Mobile Copy Fallback
+    // =========================================================
+    function buildCsvContent() {
+      const headers = [
+        'Date', 'Time', 'Type', 'Customer Name', 'Mobile Number',
+        'Amount', 'Fee', 'Total', 'Reference No.', 'Notes', 'Recorded By'
+      ];
+      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = transactions.map((tx) => {
+        const total = tx.type === 'CASH_IN' ? tx.amount + tx.fee : tx.amount;
+        return [
+          tx.date,
+          tx.time,
+          tx.type === 'CASH_IN' ? 'Cash-In' : 'Cash-Out',
+          tx.customer,
+          tx.mobile,
+          Number(tx.amount).toFixed(2),
+          Number(tx.fee).toFixed(2),
+          Number(total).toFixed(2),
+          tx.ref || '',
+          tx.notes || '',
+          tx.recordedBy || ''
+        ].map(csvEscape).join(',');
+      });
+      return [headers.join(','), ...rows].join('\r\n');
+    }
+
+    function exportToCSV() {
+      if (transactions.length === 0) {
+        showToast('No transactions to export yet.', 'error');
+        return;
+      }
+      const csv = buildCsvContent();
+      const today = new Date().toISOString().slice(0, 10);
+      const filename = `ABC-Anggoy-GCash-Transactions-${today}.csv`;
+
+      try {
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Exported ${filename}`, 'success');
+      } catch (e) {
+        // Fallback modal for restricted mobile WebViews
+        document.getElementById('csvPreviewText').value = csv;
+        openModal('csvModal');
+      }
+
+      // Also populate fallback modal in case the WebView silently blocks downloads
+      document.getElementById('csvPreviewText').value = csv;
+    }
+
+    function copyCsvText() {
+      const ta = document.getElementById('csvPreviewText');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('CSV copied to clipboard!', 'success');
+      } catch (e) {
+        showToast('Select all and copy manually.', 'error');
+      }
+    }
+
+    // =========================================================
+    // Owner Settings Modal
+    // =========================================================
+    function openOwnerSettings() {
+      if (currentRole !== 'OWNER') return;
+      document.getElementById('setStaffPin').value = auth.staffPin;
+      document.getElementById('setOwnerPin').value = auth.ownerPin;
+      document.getElementById('setStartCash').value = balances.startCash;
+      document.getElementById('setStartGcash').value = balances.startGcash;
+      document.getElementById('setStaffBalances').checked = auth.staffCanSeeBalances;
+      openModal('settingsModal');
+    }
+
+    function saveOwnerSettings() {
+      if (currentRole !== 'OWNER') return;
+      const staffPin = document.getElementById('setStaffPin').value.trim();
+      const ownerPin = document.getElementById('setOwnerPin').value.trim();
+      if (!/^\d{4}$/.test(staffPin) || !/^\d{4}$/.test(ownerPin)) {
+        showToast('Both PINs must be exactly 4 digits.', 'error');
+        return;
+      }
+
+      auth.staffPin = staffPin;
+      auth.ownerPin = ownerPin;
+      auth.staffCanSeeBalances = document.getElementById('setStaffBalances').checked;
+      balances.startCash = parseFloat(document.getElementById('setStartCash').value) || 0;
+      balances.startGcash = parseFloat(document.getElementById('setStartGcash').value) || 0;
+
+      localStorage.setItem(KEY_AUTH, JSON.stringify(auth));
+      localStorage.setItem(KEY_BAL, JSON.stringify(balances));
+
+      closeModal('settingsModal');
+      updateSummaryCards();
+      showToast('Settings saved!', 'success');
+    }
+  </script>
+</body>
+</html>
